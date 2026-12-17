@@ -34,6 +34,18 @@ public class Warehouse {
         return true;
     }
 
+    public boolean removeProduct(String name){
+        for(int i = 0; i < count; i++){
+            if(name.equals(products[i])){
+                products[i] = products[count-1];
+                products[count-1] = null;
+                count--;
+                return true;
+            }
+        }
+        return false;
+    }
+
     public int getProductCount() {
         return count;
     }

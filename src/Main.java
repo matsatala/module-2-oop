@@ -48,5 +48,11 @@ public class Main {
         copy[0] = "No to ładnie";
         System.out.println("kopia: " + copy[0] + ", Orginał: " + warehouse.getProducts()[0]);
 
+        warehouse.removeProduct("cheese");
+        warehouse.printProducts();
+
+        warehouse.addProduct("cheese");
+        warehouse.printProducts();
+
     }
 }
