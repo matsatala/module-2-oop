@@ -43,10 +43,10 @@ public class Main {
         copy[0] = "You're hacked";
         System.out.println("kopia: " + copy[0] + ", Orginał: " + warehouse.getProducts()[0]);
 
-        warehouse.removeProduct("cheese");
+        System.out.println(warehouse.removeProduct("cheese"));
         warehouse.printProducts();
 
-        warehouse.addProduct("cheese");
+        System.out.println(warehouse.addProduct("cheese"));
         warehouse.printProducts();
 
     }
