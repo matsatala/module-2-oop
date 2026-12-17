@@ -7,12 +7,12 @@ public class Main {
 
         String name = "milk";
 
-        // warehouse.adding item to warehouse
+        // adding item to warehouse
         warehouse.addProduct(name);
         // printing items of  table
         warehouse.printProducts();
 
-        // attempt to warehouse.add null and duplicate
+        // attempt to add null and duplicate
         System.out.println(warehouse.addProduct(null));
         // adding duplicate
         System.out.println(warehouse.addProduct(new String("milk")));
@@ -41,7 +41,7 @@ public class Main {
         System.out.println(Arrays.toString(copy));
 
         copy[0] = "You're hacked";
-        System.out.println("kopia: " + copy[0] + ", Orginał: " + warehouse.getProducts()[0]);
+        System.out.println("copy: " + copy[0] + ", original: " + warehouse.getProducts()[0]);
 
         System.out.println(warehouse.removeProduct("cheese"));
         warehouse.printProducts();
