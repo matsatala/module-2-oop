@@ -4,13 +4,13 @@ public class Warehouse {
     private final String[] products;
     private int count;
 
-    public Warehouse(int capacity){
+    public Warehouse(int capacity) {
         if (capacity <= 0) {
             throw new IllegalArgumentException("The capacity cannot be equals or below zero");
         }
         products = new String[capacity];
-        count = 0;
     }
+
     private boolean contains(String name) {
         if (name == null) {
             return false;
@@ -25,24 +25,28 @@ public class Warehouse {
 
     public boolean addProduct(String name) {
 
-        if (name == null || name.isBlank() || this.contains(name) || count == products.length) {return false;}
+        if (name == null || name.isBlank() || this.contains(name) || count == products.length) {
+            return false;
+        }
 
         products[count] = name;
         count++;
         return true;
     }
 
-    public int getProductCount(){
+    public int getProductCount() {
         return count;
     }
 
     public String[] getProducts() {
-        return Arrays.copyOf(products, products.length);
+        return Arrays.copyOf(products, count);
     }
 
     public void printProducts() {
-        for(String product: products){
-            if(product == null){continue;}
+        for (String product : products) {
+            if (product == null) {
+                continue;
+            }
             System.out.println(product);
         }
         System.out.println();

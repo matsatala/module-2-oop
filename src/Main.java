@@ -1,11 +1,11 @@
 import java.util.Arrays;
 
 public class Main {
-    public static void main(String[] args){
+    public static void main(String[] args) {
 
         Warehouse warehouse = new Warehouse(5);
 
-        String name = new String("milk");
+        String name = "milk";
 
         // warehouse.adding item to warehouse
         warehouse.addProduct(name);
@@ -15,7 +15,7 @@ public class Main {
         // attempt to warehouse.add null and duplicate
         System.out.println(warehouse.addProduct(null));
         // adding duplicate
-        System.out.println(warehouse.addProduct("milk"));
+        System.out.println(warehouse.addProduct(new String("milk")));
         //  should remain unchanged
         System.out.println();
         warehouse.printProducts();
@@ -46,7 +46,7 @@ public class Main {
         System.out.println(Arrays.toString(copy));
 
         copy[0] = "No to ładnie";
-        System.out.println(copy[0]+", "+ warehouse.getProducts()[0]);
+        System.out.println("kopia: " + copy[0] + ", Orginał: " + warehouse.getProducts()[0]);
 
     }
 }
