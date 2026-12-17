@@ -1,54 +1,17 @@
 import java.util.Arrays;
 
 public class Warehouse {
-    public static void main(String[] args) {
-        String[] products = new String[5];
+    private final String[] products;
+    private int count;
 
-        String name = new String("milk");
-
-        // adding item to products
-        int count = addProduct(products, name);
-        System.out.println(count);
-
-        // printing items of products table
-        printProducts(products);
-
-
-        // attempt to add null and duplicate
-        count = addProduct(products, null);
-        // count should remain unchanged
-        System.out.println(count);
-
-        count = addProduct(products, name);
-        // count should remain unchanged
-        System.out.println(count);
-
-        // adding items to fill the table
-        addProduct(products, "cheese");
-        addProduct(products, "ham");
-
-        // creating copy
-        String[] productsBackup = backup(products);
-
-        // filling the table continuation
-        addProduct(products, "flour");
-        count = addProduct(products, "eggs");
-
-        // count = 5 and printing table
-        System.out.println(count);
-        printProducts(products);
-
-        // adding excessive item
-        count = addProduct(products, "bread");
-        // count and table should remain the same
-        System.out.println(count);
-
-        // printing copy and original table to see the difference
-        printProducts(products);
-        printProducts(productsBackup);
+    public Warehouse(int capacity){
+        if (capacity <= 0) {
+            throw new IllegalArgumentException("The capacity cannot be equals or below zero");
+        }
+        products = new String[capacity];
+        count = 0;
     }
-
-    static boolean contains(String[] products, String name) {
+    private boolean contains(String name) {
         if (name == null) {
             return false;
         }
@@ -60,34 +23,27 @@ public class Warehouse {
         return false;
     }
 
-    static int addProduct(String[] products, String name) {
-        int count = 0;
-        int index = -1;
-        for (int i = 0; i < products.length; i++) {
-            if (products[i] == null && index == -1) {
-                index = i;
-            }
-            if (products[i] != null) {
-                count++;
-            }
-        }
-        if (name == null || contains(products, name) || count == products.length) {
-            return count;
-        }
-        products[index] = name;
-        return count + 1;
+    public boolean addProduct(String name) {
+
+        if (name == null || name.isBlank() || this.contains(name) || count == products.length) {return false;}
+
+        products[count] = name;
+        count++;
+        return true;
     }
 
-    static String[] backup(String[] products) {
+    public int getProductCount(){
+        return count;
+    }
+
+    public String[] getProducts() {
         return Arrays.copyOf(products, products.length);
     }
 
-    static void printProducts(String[] products) {
-        for (int i = 0; i < products.length; i++) {
-            if (products[i] == null) {
-                continue;
-            }
-            System.out.println(i + ": " + products[i]);
+    public void printProducts() {
+        for(String product: products){
+            if(product == null){continue;}
+            System.out.println(product);
         }
         System.out.println();
     }
