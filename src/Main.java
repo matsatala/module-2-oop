@@ -20,11 +20,6 @@ public class Main {
         System.out.println();
         warehouse.printProducts();
 
-        int count = warehouse.getProductCount() + 5;
-        // the next method invocation should return accurate value "1"
-        System.out.println(warehouse.getProductCount() + ", " + count);
-        System.out.println();
-
         // adding items to fill the table
         warehouse.addProduct("cheese");
         warehouse.addProduct("ham");
@@ -39,13 +34,13 @@ public class Main {
         warehouse.printProducts();
 
         // adding excessive item
-        warehouse.addProduct("bread");
+        System.out.println(warehouse.addProduct("bread"));
         warehouse.printProducts();
 
         // printing copy table to see the difference
         System.out.println(Arrays.toString(copy));
 
-        copy[0] = "No to ładnie";
+        copy[0] = "You're hacked";
         System.out.println("kopia: " + copy[0] + ", Orginał: " + warehouse.getProducts()[0]);
 
         warehouse.removeProduct("cheese");
