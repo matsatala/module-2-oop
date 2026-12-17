@@ -15,8 +15,8 @@ public class Warehouse {
         if (name == null) {
             return false;
         }
-        for (String product : products) {
-            if (name.equals(product)) {
+        for (int i = 0; i < count; i++) {
+            if (name.equals(products[i])) {
                 return true;
             }
         }
@@ -34,11 +34,14 @@ public class Warehouse {
         return true;
     }
 
-    public boolean removeProduct(String name){
-        for(int i = 0; i < count; i++){
-            if(name.equals(products[i])){
-                products[i] = products[count-1];
-                products[count-1] = null;
+    public boolean removeProduct(String name) {
+        if (name == null) {
+            return false;
+        }
+        for (int i = 0; i < count; i++) {
+            if (name.equals(products[i])) {
+                products[i] = products[count - 1];
+                products[count - 1] = null;
                 count--;
                 return true;
             }
@@ -55,12 +58,12 @@ public class Warehouse {
     }
 
     public void printProducts() {
-        for (String product : products) {
-            if (product == null) {
-                continue;
-            }
-            System.out.println(product);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < count; i++) {
+            sb.append(products[i]);
+            sb.append(" ");
         }
+        System.out.println(sb.toString().trim());
         System.out.println();
     }
 }
