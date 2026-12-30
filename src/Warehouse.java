@@ -1,10 +1,11 @@
 import java.util.Arrays;
+
 public class Warehouse {
     private static final int DEFAULT_CAPACITY = 10;
     private final String[] products;
     private int count;
 
-    public Warehouse(){
+    public Warehouse() {
         this(DEFAULT_CAPACITY);
     }
 

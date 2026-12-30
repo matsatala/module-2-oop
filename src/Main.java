@@ -49,8 +49,14 @@ public class Main {
         System.out.println(warehouse.addProduct("cheese"));
         warehouse.printProducts();
 
+        // default constructor test
+        Warehouse test = new Warehouse();
+        for (int i = 0; i < 11; i++) {
+            System.out.print(test.addProduct(String.valueOf(i)) + " ");
+        }
+        System.out.println();
         // inheritance test
-        Warehouse cold = new ColdWarehouse(5,3);
+        Warehouse cold = new ColdWarehouse(5, 3);
         cold.addProduct("milk");
 
         // should be version from ColdWarehouse
