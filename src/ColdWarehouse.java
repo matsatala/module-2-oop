@@ -24,4 +24,10 @@ public class ColdWarehouse extends Warehouse {
     public float getTemperature(){
         return this.temperature;
     }
+
+    @Override
+    public void printProducts() {
+        super.printProducts();
+        System.out.printf("Temperature: %.1f\n", this.temperature);
+    }
 }
