@@ -49,5 +49,25 @@ public class Main {
         System.out.println(warehouse.addProduct("cheese"));
         warehouse.printProducts();
 
+        // default constructor test
+        Warehouse test = new Warehouse();
+        for (int i = 0; i < 11; i++) {
+            System.out.print(test.addProduct(String.valueOf(i)) + " ");
+        }
+        System.out.println();
+        // inheritance test
+        Warehouse cold = new ColdWarehouse(5, 3);
+        cold.addProduct("milk");
+
+        // should change the temperature and print the new one
+        ColdWarehouse setTest = new ColdWarehouse(5, 3);
+        setTest.setTemperature(-3);
+        System.out.println(setTest.getTemperature());
+
+        // should be version from ColdWarehouse
+        cold.printProducts();
+
+//        should get exception
+//        Warehouse error = new ColdWarehouse(5,15);
     }
 }
