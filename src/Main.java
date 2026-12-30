@@ -59,6 +59,11 @@ public class Main {
         Warehouse cold = new ColdWarehouse(5, 3);
         cold.addProduct("milk");
 
+        // should change the temperature and print the new one
+        ColdWarehouse setTest = new ColdWarehouse(5, 3);
+        setTest.setTemperature(-3);
+        System.out.println(setTest.getTemperature());
+
         // should be version from ColdWarehouse
         cold.printProducts();
 

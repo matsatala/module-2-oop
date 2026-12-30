@@ -1,27 +1,27 @@
 public class ColdWarehouse extends Warehouse {
-    private static final float LOWEST_TEMPERATURE = -30;
-    private static final float HIGHEST_TEMPERATURE = 8;
-    private float temperature;
+    private static final double LOWEST_TEMPERATURE = -30;
+    private static final double HIGHEST_TEMPERATURE = 8;
+    private double temperature;
 
-    public ColdWarehouse(int capacity, float temperature) {
+    public ColdWarehouse(int capacity, double temperature) {
         super(capacity);
         checkTemperature(temperature);
         this.temperature = temperature;
     }
 
-    private void checkTemperature(float temperature) {
+    private void checkTemperature(double temperature) {
         if (temperature > HIGHEST_TEMPERATURE || temperature < LOWEST_TEMPERATURE) {
             throw new IllegalArgumentException("Temperature must be between "
                     + LOWEST_TEMPERATURE + "\u00B0C and " + HIGHEST_TEMPERATURE + "\u00B0C");
         }
     }
 
-    public void setTemperature(float temperature) {
+    public void setTemperature(double temperature) {
         checkTemperature(temperature);
         this.temperature = temperature;
     }
 
-    public float getTemperature() {
+    public double getTemperature() {
         return temperature;
     }
 
