@@ -15,4 +15,13 @@ public class ColdWarehouse extends Warehouse {
                     + LOWEST_TEMPERATURE + " and, " + HIGHEST_TEMPERATURE);
         }
     }
+
+    public void setTemperature(float temperature){
+        checkTemperature(temperature);
+        this.temperature = temperature;
+    }
+
+    public float getTemperature(){
+        return this.temperature;
+    }
 }
