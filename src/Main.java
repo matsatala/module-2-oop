@@ -49,5 +49,14 @@ public class Main {
         System.out.println(warehouse.addProduct("cheese"));
         warehouse.printProducts();
 
+        // inheritance test
+        Warehouse cold = new ColdWarehouse(5,3);
+        cold.addProduct("milk");
+
+        // should be version from ColdWarehouse
+        cold.printProducts();
+
+//        should get exception
+//        Warehouse error = new ColdWarehouse(5,15);
     }
 }
