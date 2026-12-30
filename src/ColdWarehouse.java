@@ -28,6 +28,6 @@ public class ColdWarehouse extends Warehouse {
     @Override
     public void printProducts() {
         super.printProducts();
-        System.out.printf("Temperature: %.1f%n", this.temperature);
+        System.out.printf("Temperature: %.1f\u00B0C%n", this.temperature);
     }
 }
